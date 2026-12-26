@@ -1,0 +1,190 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Optimal Finite-Interval Calabi Focusing Threshold with Weighted L² Stability"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib determining the exact supremum, strict
+    non-attainment, weighted `L²` stability remainder, and smooth localized exact-solution
+    sharpness for the finite-interval Calabi focusing integral `∫_a^b √(K x) dx` of a continuous
+    nonnegative focusing potential `K` on `(0, L)` (`L = ∞` when `r = 0`, `L = 1 / r` when `r > 0`)
+    admitting a positive `C²` supersolution of the scalar Jacobi inequality `y'' + K y ≤ 0`.
+    For every `r ≥ 0` and interior window `0 < a < b` with `r * b < 1`, define
+    `bound r a b = arcosh √(b (1 - r a) / (a (1 - r b)))`, the optimal profile
+    `profile r a b x = √(b (b - a) (1 - r a)) / (2 b x - (1 + r (b - a)) x² - a b)`,
+    `mass a b K = ∫_a^b √(K x) dx`, and the weighted `L²` stability defect
+    `defect r a b K = ∫_a^b (√(K x) - profile r a b x)² / (2 * profile r a b x) dx`.
+    The headline theorem `SharpCalabiProfile.sharp_calabi_profile` proves two assertions:
+    (1) for every `Admissible r K` (continuous `K ≥ 0` on `ray r` admitting a positive `C²`
+    supersolution `y'' + K y ≤ 0`), `0 ≤ defect r a b K` and
+    `mass a b K + defect r a b K < bound r a b` (in particular the supremum is strictly
+    unattained); and
+    (2) for every `c < bound r a b`, there exists an `Admissible r K` satisfying `Model r a b K`
+    (`C^∞` on `ray r`, vanishing outside `(a, b)`, and admitting a positive `C^∞` exact solution of
+    `y'' + K y = 0` on `ray r`) with `c < mass a b K`.
+    At `r = 0`, the half-line threshold `arcosh √(b / a)` strictly improves Calabi's 1967
+    finite-interval bound `√((1 + ½ log(b / a))² - 1)` (*Duke Math. J.* 34 (1967), 667–676;
+    Bianchini–Mari–Rigoli 2011, Theorem 3, eq. (1.18)) for every `b / a > 1`.
+    `Challenge.lean` defines `ray`, `Admissible`, `Model`, `bound`, `profile`, `mass`, and `defect`
+    and states `sharp_calabi_profile` directly on Mathlib interfaces (with a deliberate `sorry`
+    placeholder on the theorem statement as required by the Comparator format); all 7 definitions
+    and `sharp_calabi_profile` are listed in `comparator.json`.
+    Scope boundary: the Lean formalization establishes the complete scalar ODE comparison,
+    weighted `L²` stability, and smooth exact-solution sharpness theorem on `ray r`; Riemannian
+    manifold volume-comparison and spacetime null-ray applications are contextual motivation only
+    and are not formalized in Lean here.
+    `Solution.lean` matches `Challenge.lean` in Lean 4.35.0 under the MIT license across 9
+    self-contained internal modules under `SharpCalabiProfileImpl/` with zero `sorry` in the
+    verified `Solution` development, zero `native_decide`, zero `_private` constants in
+    `Challenge.lean`, and strictly the three standard Lean axioms (`propext`, `Classical.choice`,
+    `Quot.sound`).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.DG
+    - math.CA
+  msc2020:
+    - "34C10"
+    - "53C20"
+    - "26D10"
+    - "68V20"
+sources:
+  - title: "Sharp finite-interval bound in Calabi's focusing criterion (TruthMines/Results/SharpCalabiProfile)"
+    type: other
+    id: "https://github.com/tomato414941/truth-mines/tree/4d6dade46b8c48ee822f05f86506f092bc8bb82e/TruthMines/Results/SharpCalabiProfile"
+    location: "GitHub repository tomato414941/truth-mines, commit 4d6dade46b8c48ee822f05f86506f092bc8bb82e (PR #1717, 2026-12-26)"
+    authors:
+      - Toru Tanaka
+    relationship: adapts
+    author_endorsement: participated
+    note: >-
+      Upstream Lean 4.35.0 development by the same human sponsor and maintainer (Toru Tanaka,
+      ORCID 0009-0000-1892-9641) proving `sharp_calabi_profile` across 9 self-contained modules.
+      This standalone submission packages that exact 9-module closure under MIT licensing and
+      exposes the audited Mathlib-only `Challenge.lean` specification.
+  - title: "On Ricci curvature and geodesics"
+    type: paper
+    id: "doi:10.1215/s0012-7094-67-03469-2"
+    location: "Duke Mathematical Journal 34 (1967), 667–676, Theorems 1–2"
+    authors:
+      - Eugenio Calabi
+    relationship: background
+    note: >-
+      Establishes the classical Calabi compactness and focusing criterion for nonnegative Ricci
+      curvature along geodesic rays via the scalar radial Jacobi/Riccati inequality.
+  - title: "Some generalizations of Calabi compactness theorem"
+    type: paper
+    id: "doi:10.21711/231766362011/rmc405"
+    location: "Matemática Contemporânea 40 (2011), Theorem 3, equation (1.18)"
+    authors:
+      - Bruno Bianchini
+      - Luciano Mari
+      - Marco Rigoli
+    relationship: background
+    note: >-
+      Records Calabi's finite-interval compactness threshold `√((1 + ½ log(b / a))² - 1)` in
+      eq. (1.18) and develops generalizations. At `r = 0`, our `bound 0 a b = arcosh √(b / a)` is
+      strictly smaller for every `b / a > 1`, is optimal, and includes the weighted `L²` defect.
+related_formalizations:
+  - id: "https://github.com/tomato414941/truth-mines/tree/4d6dade46b8c48ee822f05f86506f092bc8bb82e/TruthMines/Results/SharpCalabiProfile"
+    relationship: adapts
+    note: >-
+      Upstream Lean 4.35.0 repository `tomato414941/truth-mines` at commit
+      `4d6dade46b8c48ee822f05f86506f092bc8bb82e` (PR #1717), carrying forward the exact 9-module
+      closure of `TruthMines.Results.SharpCalabiProfile.Solution` into the standalone
+      `SharpCalabiProfileImpl` library under MIT licensing.
+status:
+  scope: >-
+    `Challenge.lean` declares the seven audited definitions (`ray`, `Admissible`, `Model`, `bound`,
+    `profile`, `mass`, `defect`) and states the headline theorem `sharp_calabi_profile` with a
+    deliberate `sorry` placeholder on the theorem statement as required by the Comparator
+    challenge/solution format. The verified `Solution.lean` development (together with the 9
+    internal modules under `SharpCalabiProfileImpl/`) proves `sharp_calabi_profile` with zero
+    `sorry` (`sorry_count: 0` refers to the verified `Solution` development), zero `native_decide`,
+    zero `_private` constants in `Challenge.lean`, and strictly the three standard Lean axioms
+    (`propext`, `Classical.choice`, `Quot.sound`). Out of scope: formalization of Riemannian
+    manifold geometry, the traced Riccati reduction from Ricci curvature to the scalar supersolution
+    inequality, and Lorentzian vacuum null-ray applications.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI agent workflows under human sponsorship and supervision by Toru Tanaka materially
+        contributed across all stages: (1) mathematical proof development and Lean 4 formalization
+        in tomato414941/truth-mines (commit 4d6dade46b8c48ee822f05f86506f092bc8bb82e, PR #1717);
+        and (2) Antigravity agent sessions on 2026-12-26 carrying out standalone MIT packaging,
+        namespace isolation of the 9-module closure, Mathlib-only `Challenge.lean` and
+        `Solution.lean` packaging, live citation and Palomar Registry catalog checks, deterministic
+        hygiene auditing, and mechanical preflight verification.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proof, checking that all 7 audited definitions and `sharp_calabi_profile` in Solution.lean
+    match Challenge.lean using only the permitted standard axioms (`propext`, `Classical.choice`,
+    `Quot.sound`). Literature searches and prior-art checks are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    Two modeling and scope details deserve explicit disclosure:
+    (1) Scalar ODE formulation vs. geometric corollaries: `Challenge.lean` formalizes the pure
+    scalar comparison, weighted `L²` stability, strict non-attainment, and smooth localized
+    exact-solution sharpness theorem for `y'' + K y ≤ 0` / `y'' + K y = 0` on `ray r`. The
+    standard geometric reductions (passing from nonnegative radial Ricci curvature on a complete
+    Riemannian manifold to the scalar supersolution inequality via the traced Riccati equation, or
+    from a stationary vacuum metric to a zero-energy null geodesic) are motivating background and
+    are not formalized in Lean here.
+    (2) Prior-art boundary: live queries against `https://data.palomar-registry.org/api/v1/results`
+    on 2026-12-26 across 4,677 entries / 3,496 projects for `Calabi`, `focusing`,
+    `conjugate points`, and `Ricci curvature` found zero existing Palomar entries on Calabi's
+    focusing criterion or finite-interval Jacobi–Riccati curvature thresholds; exhaustive
+    verification of global priority across all published or unpublished literature is not claimed.
+review:
+  status: unreviewed
+  notes: >-
+    No independent human mathematical peer review has been performed. Toru Tanaka serves as human
+    sponsor and responsible maintainer without claiming human verification of the mathematical
+    proof. Only mechanical Lean 4.35.0 kernel compilation, axiom auditing, zero-_private Challenge
+    checking, and Palomar Comparator verification have been completed on the formal proof.
+alignment:
+  namespace: SharpCalabiProfile
+  statements:
+    - source: "Domain (0, ∞) for r = 0 or (0, 1/r) for r > 0"
+      lean: "SharpCalabiProfile.ray"
+      module: Challenge
+      status: definition
+    - source: "Continuous nonnegative potential K on ray r admitting a positive C² supersolution of y'' + K y ≤ 0"
+      lean: "SharpCalabiProfile.Admissible"
+      module: Challenge
+      status: definition
+    - source: "Smooth localized potential supported in (a, b) admitting a positive C^∞ exact solution of y'' + K y = 0 on ray r"
+      lean: "SharpCalabiProfile.Model"
+      module: Challenge
+      status: definition
+    - source: "Sharp finite-interval focusing threshold arcosh √(b (1 - r a) / (a (1 - r b)))"
+      lean: "SharpCalabiProfile.bound"
+      module: Challenge
+      status: definition
+    - source: "Optimal square-root potential profile m(x) = √(b (b - a) (1 - r a)) / (2 b x - (1 + r (b - a)) x² - a b)"
+      lean: "SharpCalabiProfile.profile"
+      module: Challenge
+      status: definition
+    - source: "Focusing integral ∫_a^b √(K x) dx"
+      lean: "SharpCalabiProfile.mass"
+      module: Challenge
+      status: definition
+    - source: "Weighted L² stability defect (1/2) ∫_a^b (√(K x) - profile r a b x)² / profile r a b x dx"
+      lean: "SharpCalabiProfile.defect"
+      module: Challenge
+      status: definition
+    - source: "Sharp strict finite-interval Calabi bound with nonnegative weighted L² stability defect and smooth localized exact-solution sharpness"
+      lean: "SharpCalabiProfile.sharp_calabi_profile"
+      module: Challenge
+      status: proved
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, and Palomar Comparator)."

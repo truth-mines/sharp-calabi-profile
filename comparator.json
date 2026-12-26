@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "definition_names": [
+    "SharpCalabiProfile.ray",
+    "SharpCalabiProfile.Admissible",
+    "SharpCalabiProfile.Model",
+    "SharpCalabiProfile.bound",
+    "SharpCalabiProfile.profile",
+    "SharpCalabiProfile.mass",
+    "SharpCalabiProfile.defect"
+  ],
+  "theorem_names": [
+    "SharpCalabiProfile.sharp_calabi_profile"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

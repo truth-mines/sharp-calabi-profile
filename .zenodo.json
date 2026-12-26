@@ -1,0 +1,22 @@
+{
+  "title": "Optimal Finite-Interval Calabi Focusing Threshold with Weighted L2 Stability",
+  "upload_type": "software",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib determining the exact supremum and weighted L2 stability inequality for the finite-interval Calabi focusing integral of sqrt(K) over [a, b] for any continuous nonnegative potential K on (0, L) (L = 1/r or infinity) admitting a positive C^2 supersolution of y'' + K y <= 0. Proves 0 <= defect r a b K and mass a b K + defect r a b K < arcosh(sqrt(b(1 - r a)/(a(1 - r b)))), strictly improving Calabi's 1967 finite-window bound for every b/a > 1, together with smooth localized exact-solution witnesses approaching the threshold arbitrarily closely.",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "Calabi compactness theorem",
+    "Jacobi equation",
+    "Riccati inequality",
+    "disconjugacy",
+    "Sturm comparison",
+    "formal verification"
+  ]
+}
